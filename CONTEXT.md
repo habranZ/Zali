@@ -41,12 +41,16 @@ Kisah bergambar pendek berbahasa Inggris dengan audio narasi.
 _Avoid_: Story, buku, dongeng
 
 **Materi Gratis**:
-Materi yang bisa dibuka Anak tanpa pembelian.
+Lima Level pertama di setiap Tahap, yang bisa dibuka Anak tanpa pembelian.
 _Avoid_: Konten free, trial
 
 **Materi Premium**:
-Materi yang hanya terbuka setelah Orang Tua melakukan pembelian.
+Semua Level selain Materi Gratis; terbuka seluruhnya, selamanya, setelah satu kali Pembelian.
 _Avoid_: Konten berbayar, pro, locked
+
+**Pembelian**:
+Transaksi sekali bayar oleh Orang Tua yang membuka seluruh Materi Premium.
+_Avoid_: Langganan, subscription, upgrade, unlock
 
 ### Hadiah
 
@@ -63,3 +67,7 @@ _Avoid_: Badge, lencana, achievement, reward
 **Gerbang Orang Tua**:
 Tantangan yang hanya bisa diselesaikan orang dewasa, dipasang sebelum pembelian, tautan keluar, dan pengaturan.
 _Avoid_: Parental gate, PIN, kunci
+
+**Ruang Orang Tua**:
+Bagian aplikasi di balik Gerbang Orang Tua yang berisi laporan progres Anak, Pembelian, dan pemulihan Pembelian.
+_Avoid_: Dashboard, settings, menu orang tua
