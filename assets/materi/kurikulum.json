@@ -1,0 +1,333 @@
+{
+  "tokoh": {
+    "Kiko": "🦜",
+    "Dodo": "🐘",
+    "Rara": "🐢",
+    "Komo": "🦎"
+  },
+  "stiker": ["🌟", "🎈", "🍭", "🚀", "🌈", "🦋", "🍉", "⚽", "🎨", "🐳", "🌻", "🎸", "🍩", "🦄", "🏰", "🚂", "🍕", "🎁", "🐝", "👑"],
+  "tahap": [
+    {
+      "nomor": 1,
+      "nama": "Tahap 1",
+      "usia": "3–5 tahun",
+      "levels": [
+        {
+          "id": "t1-hewan",
+          "judul": "Hewan",
+          "jenis": "kata",
+          "ikon": "🐱",
+          "kata": [
+            {"id": "cat", "inggris": "cat", "arti": "kucing", "gambar": "🐱"},
+            {"id": "dog", "inggris": "dog", "arti": "anjing", "gambar": "🐶"},
+            {"id": "bird", "inggris": "bird", "arti": "burung", "gambar": "🐦"},
+            {"id": "fish", "inggris": "fish", "arti": "ikan", "gambar": "🐟"}
+          ]
+        },
+        {
+          "id": "t1-warna",
+          "judul": "Warna",
+          "jenis": "kata",
+          "ikon": "🎨",
+          "kata": [
+            {"id": "red", "inggris": "red", "arti": "merah", "gambar": "🟥"},
+            {"id": "blue", "inggris": "blue", "arti": "biru", "gambar": "🟦"},
+            {"id": "yellow", "inggris": "yellow", "arti": "kuning", "gambar": "🟨"},
+            {"id": "green", "inggris": "green", "arti": "hijau", "gambar": "🟩"}
+          ]
+        },
+        {
+          "id": "t1-buah",
+          "judul": "Buah",
+          "jenis": "kata",
+          "ikon": "🍎",
+          "kata": [
+            {"id": "apple", "inggris": "apple", "arti": "apel", "gambar": "🍎"},
+            {"id": "banana", "inggris": "banana", "arti": "pisang", "gambar": "🍌"},
+            {"id": "orange", "inggris": "orange", "arti": "jeruk", "gambar": "🍊"},
+            {"id": "grapes", "inggris": "grapes", "arti": "anggur", "gambar": "🍇"}
+          ]
+        },
+        {
+          "id": "t1-halo",
+          "judul": "Halo!",
+          "jenis": "percakapan",
+          "ikon": "👋",
+          "ucapan": [
+            {"tokoh": "Kiko", "inggris": "Hello! I am Kiko.", "arti": "Halo! Aku Kiko."},
+            {"tokoh": "Dodo", "inggris": "Hi, Kiko! I am Dodo.", "arti": "Hai, Kiko! Aku Dodo."},
+            {"tokoh": "Kiko", "inggris": "I like apples.", "arti": "Aku suka apel."},
+            {"tokoh": "Dodo", "inggris": "I like bananas.", "arti": "Aku suka pisang."}
+          ],
+          "pertanyaan": [
+            {
+              "perintah": "Siapa yang bilang \"I am Dodo\"?",
+              "pilihan": [{"gambar": "🦜"}, {"gambar": "🐘"}, {"gambar": "🐢"}],
+              "jawaban": 1
+            },
+            {
+              "perintah": "Kiko suka buah apa?",
+              "pilihan": [{"gambar": "🍌"}, {"gambar": "🍇"}, {"gambar": "🍎"}],
+              "jawaban": 2
+            }
+          ]
+        },
+        {
+          "id": "t1-apel-merah",
+          "judul": "Apel Merah Kiko",
+          "jenis": "cerita",
+          "ikon": "📖",
+          "halaman": [
+            {"gambar": "🦜🌳", "inggris": "Kiko sees a tree.", "arti": "Kiko melihat sebuah pohon."},
+            {"gambar": "🌳🍎", "inggris": "There is a red apple.", "arti": "Ada sebuah apel merah."},
+            {"gambar": "🐱🍎", "inggris": "A cat wants the apple too!", "arti": "Seekor kucing juga mau apel itu!"},
+            {"gambar": "🦜🍎🐱", "inggris": "Kiko and the cat share the apple.", "arti": "Kiko dan kucing berbagi apel."}
+          ],
+          "pertanyaan": [
+            {
+              "perintah": "Apa warna apelnya?",
+              "pilihan": [{"gambar": "🟦"}, {"gambar": "🟥"}, {"gambar": "🟨"}],
+              "jawaban": 1
+            },
+            {
+              "perintah": "Siapa yang juga mau apel?",
+              "pilihan": [{"gambar": "🐶"}, {"gambar": "🐟"}, {"gambar": "🐱"}],
+              "jawaban": 2
+            }
+          ]
+        },
+        {
+          "id": "t1-angka",
+          "judul": "Angka",
+          "jenis": "kata",
+          "ikon": "🔢",
+          "kata": [
+            {"id": "one", "inggris": "one", "arti": "satu", "gambar": "1️⃣"},
+            {"id": "two", "inggris": "two", "arti": "dua", "gambar": "2️⃣"},
+            {"id": "three", "inggris": "three", "arti": "tiga", "gambar": "3️⃣"},
+            {"id": "four", "inggris": "four", "arti": "empat", "gambar": "4️⃣"}
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 2,
+      "nama": "Tahap 2",
+      "usia": "6–9 tahun",
+      "levels": [
+        {
+          "id": "t2-keluarga",
+          "judul": "Keluarga",
+          "jenis": "kata",
+          "ikon": "👨‍👩‍👧",
+          "kata": [
+            {"id": "mother", "inggris": "mother", "arti": "ibu", "gambar": "👩"},
+            {"id": "father", "inggris": "father", "arti": "ayah", "gambar": "👨"},
+            {"id": "baby", "inggris": "baby", "arti": "bayi", "gambar": "👶"},
+            {"id": "grandma", "inggris": "grandma", "arti": "nenek", "gambar": "👵"}
+          ]
+        },
+        {
+          "id": "t2-sekolah",
+          "judul": "Di Sekolah",
+          "jenis": "kata",
+          "ikon": "🎒",
+          "kata": [
+            {"id": "book", "inggris": "book", "arti": "buku", "gambar": "📕"},
+            {"id": "pencil", "inggris": "pencil", "arti": "pensil", "gambar": "✏️"},
+            {"id": "bag", "inggris": "bag", "arti": "tas", "gambar": "🎒"},
+            {"id": "ruler", "inggris": "ruler", "arti": "penggaris", "gambar": "📏"}
+          ]
+        },
+        {
+          "id": "t2-nama",
+          "judul": "Siapa Namamu?",
+          "jenis": "percakapan",
+          "ikon": "💬",
+          "ucapan": [
+            {"tokoh": "Rara", "inggris": "Hello! What is your name?", "arti": "Halo! Siapa namamu?"},
+            {"tokoh": "Komo", "inggris": "My name is Komo.", "arti": "Namaku Komo."},
+            {"tokoh": "Rara", "inggris": "How old are you, Komo?", "arti": "Berapa umurmu, Komo?"},
+            {"tokoh": "Komo", "inggris": "I am seven years old.", "arti": "Umurku tujuh tahun."},
+            {"tokoh": "Rara", "inggris": "Nice to meet you!", "arti": "Senang bertemu denganmu!"}
+          ],
+          "pertanyaan": [
+            {
+              "perintah": "Siapa yang bertanya \"What is your name?\"",
+              "pilihan": [{"gambar": "🐢", "teks": "Rara"}, {"gambar": "🦎", "teks": "Komo"}, {"gambar": "🦜", "teks": "Kiko"}],
+              "jawaban": 0
+            },
+            {
+              "perintah": "Berapa umur Komo?",
+              "pilihan": [{"gambar": "5️⃣", "teks": "five"}, {"gambar": "7️⃣", "teks": "seven"}, {"gambar": "9️⃣", "teks": "nine"}],
+              "jawaban": 1
+            }
+          ]
+        },
+        {
+          "id": "t2-makanan",
+          "judul": "Makanan",
+          "jenis": "kata",
+          "ikon": "🍚",
+          "kata": [
+            {"id": "rice", "inggris": "rice", "arti": "nasi", "gambar": "🍚"},
+            {"id": "egg", "inggris": "egg", "arti": "telur", "gambar": "🥚"},
+            {"id": "milk", "inggris": "milk", "arti": "susu", "gambar": "🥛"},
+            {"id": "bread", "inggris": "bread", "arti": "roti", "gambar": "🍞"}
+          ]
+        },
+        {
+          "id": "t2-rara-sekolah",
+          "judul": "Rara Pergi ke Sekolah",
+          "jenis": "cerita",
+          "ikon": "📖",
+          "halaman": [
+            {"gambar": "🐢🌅", "inggris": "Rara wakes up. It is Monday.", "arti": "Rara bangun. Hari ini hari Senin."},
+            {"gambar": "🐢🥛🍞", "inggris": "She drinks milk and eats bread.", "arti": "Dia minum susu dan makan roti."},
+            {"gambar": "🐢🎒", "inggris": "She puts a book and a pencil in her bag.", "arti": "Dia memasukkan buku dan pensil ke tasnya."},
+            {"gambar": "🐢🐢🏫", "inggris": "Rara walks slowly, but she is not late!", "arti": "Rara berjalan pelan, tapi dia tidak terlambat!"}
+          ],
+          "pertanyaan": [
+            {
+              "perintah": "Apa yang Rara minum?",
+              "pilihan": [{"gambar": "🥛", "teks": "milk"}, {"gambar": "🧃", "teks": "juice"}, {"gambar": "☕", "teks": "tea"}],
+              "jawaban": 0
+            },
+            {
+              "perintah": "Apa yang Rara masukkan ke tas?",
+              "pilihan": [{"gambar": "⚽", "teks": "a ball"}, {"gambar": "📕", "teks": "a book"}, {"gambar": "🍎", "teks": "an apple"}],
+              "jawaban": 1
+            }
+          ]
+        },
+        {
+          "id": "t2-cuaca",
+          "judul": "Cuaca",
+          "jenis": "kata",
+          "ikon": "🌦️",
+          "kata": [
+            {"id": "sunny", "inggris": "sunny", "arti": "cerah", "gambar": "☀️"},
+            {"id": "rainy", "inggris": "rainy", "arti": "hujan", "gambar": "🌧️"},
+            {"id": "cloudy", "inggris": "cloudy", "arti": "berawan", "gambar": "☁️"},
+            {"id": "windy", "inggris": "windy", "arti": "berangin", "gambar": "🌬️"}
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 3,
+      "nama": "Tahap 3",
+      "usia": "10–12 tahun",
+      "levels": [
+        {
+          "id": "t3-rutinitas",
+          "judul": "Kegiatan Pagi",
+          "jenis": "kata",
+          "ikon": "⏰",
+          "kata": [
+            {"id": "wake", "inggris": "wake up", "arti": "bangun tidur", "gambar": "⏰", "kalimat": "I wake up at six o'clock."},
+            {"id": "brush", "inggris": "brush", "arti": "menyikat", "gambar": "🪥", "kalimat": "I brush my teeth every morning."},
+            {"id": "breakfast", "inggris": "breakfast", "arti": "sarapan", "gambar": "🍳", "kalimat": "We eat breakfast together."},
+            {"id": "walk", "inggris": "walk", "arti": "berjalan kaki", "gambar": "🚶", "kalimat": "I walk to school with my friend."}
+          ]
+        },
+        {
+          "id": "t3-pekerjaan",
+          "judul": "Pekerjaan",
+          "jenis": "kata",
+          "ikon": "👩‍⚕️",
+          "kata": [
+            {"id": "doctor", "inggris": "doctor", "arti": "dokter", "gambar": "🧑‍⚕️", "kalimat": "The doctor helps sick people."},
+            {"id": "teacher", "inggris": "teacher", "arti": "guru", "gambar": "🧑‍🏫", "kalimat": "My teacher is very kind."},
+            {"id": "farmer", "inggris": "farmer", "arti": "petani", "gambar": "🧑‍🌾", "kalimat": "The farmer grows rice in the field."},
+            {"id": "pilot", "inggris": "pilot", "arti": "pilot", "gambar": "🧑‍✈️", "kalimat": "A pilot flies the plane."}
+          ]
+        },
+        {
+          "id": "t3-pasar",
+          "judul": "Di Pasar",
+          "jenis": "percakapan",
+          "ikon": "🛒",
+          "ucapan": [
+            {"tokoh": "Dodo", "inggris": "Good morning! Can I help you?", "arti": "Selamat pagi! Ada yang bisa saya bantu?"},
+            {"tokoh": "Kiko", "inggris": "Yes, please. How much are the mangoes?", "arti": "Ya, tolong. Berapa harga mangganya?"},
+            {"tokoh": "Dodo", "inggris": "They are ten thousand rupiah each.", "arti": "Sepuluh ribu rupiah per buah."},
+            {"tokoh": "Kiko", "inggris": "I would like two mangoes, please.", "arti": "Saya mau dua mangga, ya."},
+            {"tokoh": "Dodo", "inggris": "Here you are. Thank you!", "arti": "Ini dia. Terima kasih!"}
+          ],
+          "pertanyaan": [
+            {
+              "perintah": "Kiko mau membeli buah apa?",
+              "pilihan": [{"gambar": "🍌", "teks": "bananas"}, {"gambar": "🥭", "teks": "mangoes"}, {"gambar": "🍉", "teks": "watermelons"}],
+              "jawaban": 1
+            },
+            {
+              "perintah": "Berapa mangga yang Kiko beli?",
+              "pilihan": [{"gambar": "1️⃣", "teks": "one"}, {"gambar": "2️⃣", "teks": "two"}, {"gambar": "🔟", "teks": "ten"}],
+              "jawaban": 1
+            },
+            {
+              "perintah": "Kalimat mana yang dipakai untuk menanyakan harga?",
+              "pilihan": [{"gambar": "💰", "teks": "How much are the mangoes?"}, {"gambar": "👋", "teks": "Good morning!"}, {"gambar": "🙏", "teks": "Thank you!"}],
+              "jawaban": 0
+            }
+          ]
+        },
+        {
+          "id": "t3-tempat",
+          "judul": "Tempat di Kota",
+          "jenis": "kata",
+          "ikon": "🏙️",
+          "kata": [
+            {"id": "library", "inggris": "library", "arti": "perpustakaan", "gambar": "📚", "kalimat": "I borrow books from the library."},
+            {"id": "hospital", "inggris": "hospital", "arti": "rumah sakit", "gambar": "🏥", "kalimat": "My aunt works at the hospital."},
+            {"id": "market", "inggris": "market", "arti": "pasar", "gambar": "🏪", "kalimat": "Mother buys vegetables at the market."},
+            {"id": "park", "inggris": "park", "arti": "taman", "gambar": "🏞️", "kalimat": "We play football in the park."}
+          ]
+        },
+        {
+          "id": "t3-petualangan-komo",
+          "judul": "Petualangan Besar Komo",
+          "jenis": "cerita",
+          "ikon": "📖",
+          "halaman": [
+            {"gambar": "🦎🗺️", "inggris": "Komo finds an old map under his bed.", "arti": "Komo menemukan peta tua di bawah tempat tidurnya."},
+            {"gambar": "🦎🐢🐘", "inggris": "He asks Rara and Dodo to join his adventure.", "arti": "Dia mengajak Rara dan Dodo ikut bertualang."},
+            {"gambar": "🌲🌲🦎", "inggris": "They walk through the forest and cross a small river.", "arti": "Mereka berjalan melewati hutan dan menyeberangi sungai kecil."},
+            {"gambar": "📦✨", "inggris": "At the end of the map, they find a box full of books.", "arti": "Di ujung peta, mereka menemukan kotak penuh buku."},
+            {"gambar": "🦎📚😄", "inggris": "\"The best treasure is reading!\" says Komo.", "arti": "\"Harta terbaik adalah membaca!\" kata Komo."}
+          ],
+          "pertanyaan": [
+            {
+              "perintah": "Di mana Komo menemukan peta?",
+              "pilihan": [{"gambar": "🛏️", "teks": "under his bed"}, {"gambar": "🌳", "teks": "in a tree"}, {"gambar": "🏫", "teks": "at school"}],
+              "jawaban": 0
+            },
+            {
+              "perintah": "Apa isi kotaknya?",
+              "pilihan": [{"gambar": "💰", "teks": "gold"}, {"gambar": "🧸", "teks": "toys"}, {"gambar": "📚", "teks": "books"}],
+              "jawaban": 2
+            },
+            {
+              "perintah": "Siapa saja yang ikut bertualang dengan Komo?",
+              "pilihan": [{"gambar": "🐢🐘", "teks": "Rara and Dodo"}, {"gambar": "🦜🐘", "teks": "Kiko and Dodo"}, {"gambar": "🐱🐶", "teks": "a cat and a dog"}],
+              "jawaban": 0
+            }
+          ]
+        },
+        {
+          "id": "t3-perasaan",
+          "judul": "Perasaan",
+          "jenis": "kata",
+          "ikon": "😊",
+          "kata": [
+            {"id": "happy", "inggris": "happy", "arti": "senang", "gambar": "😄", "kalimat": "I am happy because it is my birthday."},
+            {"id": "sad", "inggris": "sad", "arti": "sedih", "gambar": "😢", "kalimat": "She is sad because her cat is lost."},
+            {"id": "angry", "inggris": "angry", "arti": "marah", "gambar": "😠", "kalimat": "He is angry when his toy breaks."},
+            {"id": "tired", "inggris": "tired", "arti": "lelah", "gambar": "😴", "kalimat": "I am tired after playing football."}
+          ]
+        }
+      ]
+    }
+  ]
+}
