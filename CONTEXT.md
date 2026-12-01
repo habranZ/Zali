@@ -52,14 +52,32 @@ _Avoid_: Konten berbayar, pro, locked
 Transaksi sekali bayar oleh Orang Tua yang membuka seluruh Materi Premium.
 _Avoid_: Langganan, subscription, upgrade, unlock
 
+**Latihan**:
+Satu soal dalam Level yang dijawab Anak; jawaban salah boleh dicoba lagi sampai benar.
+_Avoid_: Soal, kuis, quiz, exercise
+
+**Latihan Bicara**:
+Kegiatan Anak menirukan Kata dengan suaranya sendiri lalu mendengarkan rekamannya di samping audio asli, tanpa dinilai.
+_Avoid_: Speaking test, penilaian pengucapan, voice quiz
+
+### Tokoh
+
+**Maskot**:
+Satu tokoh utama asli yang mewakili aplikasi dan menemani Anak di seluruh Jalur Belajar.
+_Avoid_: Karakter utama, avatar, guide
+
+**Tokoh**:
+Pemeran dalam Percakapan dan Cerita, yaitu Maskot dan 3–4 pendampingnya.
+_Avoid_: Karakter, NPC, teman
+
 ### Hadiah
 
 **Bintang**:
-Nilai 1–3 yang didapat Anak saat menyelesaikan Level, sesuai banyaknya jawaban benar.
+Nilai 1–3 yang didapat Anak saat menyelesaikan Level, sesuai banyaknya jawaban benar pada percobaan pertama. Setiap Level yang diselesaikan memberi minimal 1 Bintang.
 _Avoid_: Skor, poin, XP
 
 **Stiker**:
-Gambar koleksi yang terbuka untuk Anak sebagai hadiah kemajuan di Jalur Belajar.
+Gambar koleksi yang terbuka untuk Anak setiap kali total Bintangnya bertambah 10.
 _Avoid_: Badge, lencana, achievement, reward
 
 ### Akses
