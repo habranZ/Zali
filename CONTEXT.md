@@ -57,17 +57,17 @@ Satu soal dalam Level yang dijawab Anak; jawaban salah boleh dicoba lagi sampai 
 _Avoid_: Soal, kuis, quiz, exercise
 
 **Latihan Bicara**:
-Kegiatan Anak menirukan Kata dengan suaranya sendiri lalu mendengarkan rekamannya di samping audio asli, tanpa dinilai.
+Kegiatan di akhir Level Kata di mana Anak menirukan Kata dengan suaranya sendiri lalu mendengarkan rekamannya di samping audio asli, tanpa dinilai dan boleh dilewati. Hanya muncul setelah Orang Tua mengaktifkannya di Ruang Orang Tua.
 _Avoid_: Speaking test, penilaian pengucapan, voice quiz
 
 ### Tokoh
 
 **Maskot**:
-Satu tokoh utama asli yang mewakili aplikasi dan menemani Anak di seluruh Jalur Belajar.
+Kiko si burung beo: tokoh utama asli yang mewakili aplikasi dan menemani Anak di seluruh Jalur Belajar.
 _Avoid_: Karakter utama, avatar, guide
 
 **Tokoh**:
-Pemeran dalam Percakapan dan Cerita, yaitu Maskot dan 3–4 pendampingnya.
+Pemeran dalam Percakapan dan Cerita: Kiko (beo), Dodo (gajah sumatra), Rara (penyu), dan Komo (komodo kecil).
 _Avoid_: Karakter, NPC, teman
 
 ### Hadiah
