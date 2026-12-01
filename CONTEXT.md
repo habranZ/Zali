@@ -1,6 +1,6 @@
-# Zali
+# SpeakUp Kids
 
-Aplikasi Android (Google Play) untuk anak Indonesia belajar bahasa Inggris. Antarmuka dan instruksi berbahasa Indonesia; materi yang dipelajari berbahasa Inggris.
+Aplikasi Android (Google Play) untuk anak Indonesia usia 3–12 tahun belajar bahasa Inggris. Antarmuka dan instruksi berbahasa Indonesia; materi yang dipelajari berbahasa Inggris.
 
 ## Language
 
@@ -15,6 +15,26 @@ Orang dewasa yang bertanggung jawab atas Anak dan satu-satunya pihak yang boleh 
 _Avoid_: Wali, admin, akun
 
 ### Materi
+
+**Jalur Belajar**:
+Satu urutan Level yang linear, dari paling mudah sampai paling sulit, yang ditempuh Anak.
+_Avoid_: Kurikulum, peta, course
+
+**Level**:
+Satu langkah dalam Jalur Belajar yang harus diselesaikan Anak; bisa berisi Kata, Percakapan, atau Cerita.
+_Avoid_: Pelajaran, lesson, stage, bab
+
+**Kata**:
+Satu kosakata bahasa Inggris beserta gambar, audio pengucapan, dan artinya dalam bahasa Indonesia.
+_Avoid_: Vocab, item, kartu
+
+**Percakapan**:
+Rangkaian kalimat sederhana berbahasa Inggris antartokoh yang memakai Kata yang sudah dipelajari.
+_Avoid_: Dialog, kalimat, conversation
+
+**Cerita**:
+Kisah bergambar pendek berbahasa Inggris dengan audio narasi.
+_Avoid_: Story, buku, dongeng
 
 **Materi Gratis**:
 Materi yang bisa dibuka Anak tanpa pembelian.
