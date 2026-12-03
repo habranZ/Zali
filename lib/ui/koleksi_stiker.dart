@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/progres.dart';
 import '../keadaan.dart';
+import 'gerak.dart';
 import 'tema.dart';
 
 class LayarKoleksiStiker extends StatelessWidget {
@@ -15,10 +16,7 @@ class LayarKoleksiStiker extends StatelessWidget {
         bintangPerStiker - keadaan.progres.totalBintang % bintangPerStiker;
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Warna.latar,
-        title: const Text('Koleksi Stiker'),
-      ),
+      appBar: AppBar(title: const Text('Koleksi Stiker')),
       body: SafeArea(
         child: Column(
           children: [
@@ -41,7 +39,14 @@ class LayarKoleksiStiker extends StatelessWidget {
                       padding: const EdgeInsets.all(4),
                       child: Center(
                         child: i < terbuka
-                            ? Gambar(s, ukuran: 48)
+                            ? Muncul(
+                                tunda: Duration(milliseconds: 40 * i),
+                                child: Melayang(
+                                  tinggi: 3,
+                                  tunda: Duration(milliseconds: 300 * i),
+                                  child: Gambar(s, ukuran: 48),
+                                ),
+                              )
                             : const Icon(
                                 Icons.help_outline_rounded,
                                 color: Warna.abu,

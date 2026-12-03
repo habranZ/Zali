@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/materi.dart';
 import '../../keadaan.dart';
+import '../gerak.dart';
 import '../tema.dart';
 
 /// Bagian pertama Level: mengenalkan Kata, memutar Percakapan, atau membaca
@@ -18,6 +19,9 @@ class Pengenalan extends StatefulWidget {
 class _PengenalanState extends State<Pengenalan> {
   int _langkah = 0;
 
+  /// Bertambah setiap kali materi diucapkan, untuk memicu gambar bergoyang.
+  int _ucap = 0;
+
   int get _jumlahLangkah => switch (widget.level.jenis) {
     JenisLevel.kata => widget.level.kata.length,
     JenisLevel.percakapan => widget.level.ucapan.length,
@@ -33,6 +37,7 @@ class _PengenalanState extends State<Pengenalan> {
   Future<void> _suarakan() async {
     final suara = PenyediaKeadaan.baca(context).suara;
     final l = widget.level;
+    setState(() => _ucap++);
     switch (l.jenis) {
       case JenisLevel.kata:
         final k = l.kata[_langkah];
@@ -64,12 +69,15 @@ class _PengenalanState extends State<Pengenalan> {
     final keadaan = PenyediaKeadaan.of(context);
     final l = widget.level;
     final isi = switch (l.jenis) {
-      JenisLevel.kata => _KartuKata(kata: l.kata[_langkah]),
+      JenisLevel.kata => _KartuKata(kata: l.kata[_langkah], ucap: _ucap),
       JenisLevel.percakapan => _Percakapan(
         ucapan: l.ucapan.sublist(0, _langkah + 1),
         tokoh: keadaan.kurikulum.tokoh,
       ),
-      JenisLevel.cerita => _HalamanCerita(halaman: l.halaman[_langkah]),
+      JenisLevel.cerita => _HalamanCerita(
+        halaman: l.halaman[_langkah],
+        ucap: _ucap,
+      ),
     };
     return Column(
       children: [
@@ -94,7 +102,31 @@ class _PengenalanState extends State<Pengenalan> {
               Expanded(
                 child: GestureDetector(
                   onTap: _suarakan,
-                  child: Muat(child: isi),
+                  child: Muat(
+                    child: l.jenis == JenisLevel.percakapan
+                        // Percakapan bertambah satu balon per langkah; balon
+                        // baru dianimasikan sendiri.
+                        ? isi
+                        : AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 450),
+                            switchInCurve: Curves.easeOutBack,
+                            switchOutCurve: Curves.easeIn,
+                            transitionBuilder: (child, anim) => FadeTransition(
+                              opacity: anim,
+                              child: ScaleTransition(
+                                scale: Tween(
+                                  begin: 0.85,
+                                  end: 1.0,
+                                ).animate(anim),
+                                child: child,
+                              ),
+                            ),
+                            child: KeyedSubtree(
+                              key: ValueKey(_langkah),
+                              child: isi,
+                            ),
+                          ),
+                  ),
                 ),
               ),
               TombolBulat(
@@ -124,8 +156,9 @@ class _PengenalanState extends State<Pengenalan> {
 }
 
 class _KartuKata extends StatelessWidget {
-  const _KartuKata({required this.kata});
+  const _KartuKata({required this.kata, required this.ucap});
   final Kata kata;
+  final int ucap;
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +168,10 @@ class _KartuKata extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Gambar(kata.gambar, ukuran: 140),
+          Goyang(
+            pemicu: ucap,
+            child: Melayang(child: Gambar(kata.gambar, ukuran: 140)),
+          ),
           Text(kata.inggris, style: t.displaySmall!.copyWith(fontSize: 48)),
           Text(kata.arti, style: t.titleLarge!.copyWith(color: Warna.abu)),
         ],
@@ -167,36 +203,45 @@ class _Percakapan extends StatelessWidget {
                 : Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 24),
-              child: Opacity(
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 300),
                 opacity: i == tampil.length - 1 ? 1 : 0.55,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Gambar(tokoh[u.tokoh] ?? '🙂', ukuran: 56),
-                    const SizedBox(width: 8),
-                    Kartu(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 10,
+                child: Muncul(
+                  key: ValueKey(ucapan.length - tampil.length + i),
+                  dari: 0.6,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Melayang(
+                        tinggi: 3,
+                        tunda: Duration(milliseconds: 700 * i),
+                        child: Gambar(tokoh[u.tokoh] ?? '🙂', ukuran: 56),
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            u.tokoh,
-                            style: t.bodyMedium!.copyWith(
-                              fontWeight: FontWeight.w800,
+                      const SizedBox(width: 8),
+                      Kartu(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              u.tokoh,
+                              style: t.bodyMedium!.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
-                          ),
-                          Text(u.inggris, style: t.headlineSmall),
-                          Text(
-                            u.arti,
-                            style: t.bodyMedium!.copyWith(color: Warna.abu),
-                          ),
-                        ],
+                            Text(u.inggris, style: t.headlineSmall),
+                            Text(
+                              u.arti,
+                              style: t.bodyMedium!.copyWith(color: Warna.abu),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -207,8 +252,9 @@ class _Percakapan extends StatelessWidget {
 }
 
 class _HalamanCerita extends StatelessWidget {
-  const _HalamanCerita({required this.halaman});
+  const _HalamanCerita({required this.halaman, required this.ucap});
   final HalamanCerita halaman;
+  final int ucap;
 
   @override
   Widget build(BuildContext context) {
@@ -218,7 +264,7 @@ class _HalamanCerita extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Gambar(halaman.gambar, ukuran: 140),
+          Goyang(pemicu: ucap, child: Gambar(halaman.gambar, ukuran: 140)),
           const SizedBox(width: 24),
           Flexible(
             child: Column(

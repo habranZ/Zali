@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/latihan.dart';
 import '../../domain/materi.dart';
 import '../../keadaan.dart';
+import '../gerak.dart';
 import '../tema.dart';
 
 /// Menjalankan daftar Latihan. Jawaban salah boleh dicoba lagi sampai benar;
@@ -169,10 +170,20 @@ class _SoalPilihanState extends State<_SoalPilihan> {
   final _salah = <int>{};
   int? _benar;
 
+  /// Banyaknya ketukan salah per pilihan, untuk memicu goyangan.
+  final _ketukSalah = <int, int>{};
+
   void _pilih(int i) {
     if (_benar != null) return;
     final benar = i == widget.latihan.jawaban;
-    setState(() => benar ? _benar = i : _salah.add(i));
+    setState(() {
+      if (benar) {
+        _benar = i;
+      } else {
+        _salah.add(i);
+        _ketukSalah[i] = (_ketukSalah[i] ?? 0) + 1;
+      }
+    });
     widget.onJawab(benar);
   }
 
@@ -211,28 +222,35 @@ class _SoalPilihanState extends State<_SoalPilihan> {
               for (final (i, p) in l.pilihan.indexed)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: SizedBox(
-                    width: 170,
-                    child: Kartu(
-                      key: Key('pilihan-$i'),
-                      warnaTepi: _benar == i
-                          ? Warna.hijauKiko
-                          : _salah.contains(i)
-                          ? Warna.merah
-                          : null,
-                      onTap: () => _pilih(i),
-                      child: Opacity(
-                        opacity: _salah.contains(i) ? 0.4 : 1,
-                        child: Column(
-                          children: [
-                            Gambar(p.gambar, ukuran: 88),
-                            if (p.teks != null && widget.tampilkanTeks)
-                              Text(
-                                p.teks!,
-                                style: t.titleLarge,
-                                textAlign: TextAlign.center,
-                              ),
-                          ],
+                  child: Muncul(
+                    tunda: Duration(milliseconds: 120 * i),
+                    child: Goyang(
+                      pemicu: _benar == i ? 'benar' : _ketukSalah[i],
+                      mendatar: _benar != i,
+                      child: SizedBox(
+                        width: 170,
+                        child: Kartu(
+                          key: Key('pilihan-$i'),
+                          warnaTepi: _benar == i
+                              ? Warna.hijauKiko
+                              : _salah.contains(i)
+                              ? Warna.merah
+                              : null,
+                          onTap: () => _pilih(i),
+                          child: Opacity(
+                            opacity: _salah.contains(i) ? 0.4 : 1,
+                            child: Column(
+                              children: [
+                                Gambar(p.gambar, ukuran: 88),
+                                if (p.teks != null && widget.tampilkanTeks)
+                                  Text(
+                                    p.teks!,
+                                    style: t.titleLarge,
+                                    textAlign: TextAlign.center,
+                                  ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -267,6 +285,7 @@ class _SoalSusunState extends State<_SoalSusun> {
   /// Indeks potongan yang sudah dipindah ke jawaban, berurutan.
   final _dipilih = <int>[];
   bool? _hasil;
+  int _salahKe = 0;
 
   void _ambil(int i) {
     if (_hasil == true) return;
@@ -292,7 +311,10 @@ class _SoalSusunState extends State<_SoalSusun> {
     for (var i = 0; i < jawaban.length; i++) {
       if (jawaban[i] != l.target[i]) benar = false;
     }
-    setState(() => _hasil = benar);
+    setState(() {
+      _hasil = benar;
+      if (!benar) _salahKe++;
+    });
     widget.onJawab(benar);
     if (!benar) {
       await Future<void>.delayed(const Duration(milliseconds: 700));
@@ -337,34 +359,45 @@ class _SoalSusunState extends State<_SoalSusun> {
             _Perintah(
               latihan: l,
               onPerintah: widget.onPerintah,
-              isi: Gambar(l.kata!.gambar, ukuran: huruf ? 80 : 56),
+              isi: Melayang(
+                child: Gambar(l.kata!.gambar, ukuran: huruf ? 80 : 56),
+              ),
             ),
             const SizedBox(height: 20),
             // Baris jawaban.
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              alignment: WrapAlignment.center,
-              children: [
-                for (var p = 0; p < l.target.length; p++)
-                  p < _dipilih.length
-                      ? GestureDetector(
-                          onTap: () => _kembalikan(p),
-                          child: keping(
-                            l.potongan[_dipilih[p]],
-                            warna: warnaJawaban,
-                            teks: Colors.white,
+            Goyang(
+              pemicu: _hasil == true ? 'benar' : _salahKe,
+              mendatar: _hasil != true,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (var p = 0; p < l.target.length; p++)
+                    p < _dipilih.length
+                        ? GestureDetector(
+                            key: ValueKey('jawaban-$p-${_dipilih[p]}'),
+                            onTap: () => _kembalikan(p),
+                            child: Muncul(
+                              dari: 0.6,
+                              durasi: const Duration(milliseconds: 400),
+                              child: keping(
+                                l.potongan[_dipilih[p]],
+                                warna: warnaJawaban,
+                                teks: Colors.white,
+                              ),
+                            ),
+                          )
+                        : Container(
+                            width: huruf ? 56 : 72,
+                            height: 56,
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Warna.abu, width: 2),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
                           ),
-                        )
-                      : Container(
-                          width: huruf ? 56 : 72,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Warna.abu, width: 2),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 20),
             // Potongan yang tersedia.
@@ -376,10 +409,15 @@ class _SoalSusunState extends State<_SoalSusun> {
                 for (final (i, s) in l.potongan.indexed)
                   _dipilih.contains(i)
                       ? Opacity(opacity: 0.2, child: keping(s))
-                      : GestureDetector(
-                          key: Key('potongan-$i'),
-                          onTap: () => _ambil(i),
-                          child: keping(s),
+                      : Muncul(
+                          tunda: Duration(milliseconds: 60 * i),
+                          child: Membal(
+                            child: GestureDetector(
+                              key: Key('potongan-$i'),
+                              onTap: () => _ambil(i),
+                              child: keping(s),
+                            ),
+                          ),
                         ),
               ],
             ),

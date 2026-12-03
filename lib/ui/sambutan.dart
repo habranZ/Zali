@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../keadaan.dart';
 import 'gerbang_orang_tua.dart';
+import 'gerak.dart';
 import 'tema.dart';
 
 /// Layar pertama kali: Kiko menyapa, lalu Orang Tua memilih Tahap awal.
@@ -48,7 +49,7 @@ class _LayarSambutanState extends State<LayarSambutan> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Gambar('🦜', ukuran: 160),
+        const Muncul(child: Kiko(ukuran: 160)),
         const SizedBox(width: 32),
         SizedBox(
           width: 420,
@@ -105,19 +106,22 @@ class _PilihTahap extends StatelessWidget {
               for (final (i, tahap) in keadaan.kurikulum.tahap.indexed)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: SizedBox(
-                    width: 180,
-                    child: Kartu(
-                      key: Key('pilih-tahap-${tahap.nomor}'),
-                      warnaTepi: warna[i % warna.length],
-                      onTap: () => keadaan.pilihTahapAwal(tahap.nomor),
-                      child: Column(
-                        children: [
-                          Gambar(tahap.levels.first.ikon, ukuran: 56),
-                          const SizedBox(height: 8),
-                          Text(tahap.usia, style: t.titleLarge),
-                          Text(tahap.nama, style: t.bodyMedium),
-                        ],
+                  child: Muncul(
+                    tunda: Duration(milliseconds: 150 * i),
+                    child: SizedBox(
+                      width: 180,
+                      child: Kartu(
+                        key: Key('pilih-tahap-${tahap.nomor}'),
+                        warnaTepi: warna[i % warna.length],
+                        onTap: () => keadaan.pilihTahapAwal(tahap.nomor),
+                        child: Column(
+                          children: [
+                            Gambar(tahap.levels.first.ikon, ukuran: 56),
+                            const SizedBox(height: 8),
+                            Text(tahap.usia, style: t.titleLarge),
+                            Text(tahap.nama, style: t.bodyMedium),
+                          ],
+                        ),
                       ),
                     ),
                   ),

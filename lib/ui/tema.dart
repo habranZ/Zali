@@ -1,4 +1,7 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'gerak.dart';
 
 /// Warna-warna ceria SpeakUp Kids.
 abstract final class Warna {
@@ -22,8 +25,24 @@ ThemeData temaAplikasi() {
   );
   return ThemeData(
     colorScheme: skema,
-    scaffoldBackgroundColor: Warna.latar,
-    fontFamily: 'Roboto',
+    // Transparan: latar bergradasi digambar sekali oleh LatarCeria.
+    scaffoldBackgroundColor: Colors.transparent,
+    fontFamily: 'Baloo2',
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: TransisiLembut(),
+        TargetPlatform.iOS: TransisiLembut(),
+        TargetPlatform.linux: TransisiLembut(),
+        TargetPlatform.macOS: TransisiLembut(),
+        TargetPlatform.windows: TransisiLembut(),
+        TargetPlatform.fuchsia: TransisiLembut(),
+      },
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
     textTheme: const TextTheme(
       displaySmall: TextStyle(
         fontSize: 36,
@@ -40,38 +59,134 @@ ThemeData temaAplikasi() {
         fontWeight: FontWeight.w700,
         color: Warna.teks,
       ),
-      bodyLarge: TextStyle(fontSize: 18, color: Warna.teks),
-      bodyMedium: TextStyle(fontSize: 16, color: Warna.teks),
+      bodyLarge: TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w500,
+        color: Warna.teks,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        color: Warna.teks,
+      ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 56),
         padding: const EdgeInsets.symmetric(horizontal: 28),
-        textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+        textStyle: const TextStyle(
+          fontFamily: 'Baloo2',
+          fontSize: 20,
+          fontWeight: FontWeight.w800,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       ),
     ),
   );
 }
 
-/// Menampilkan gambar materi: emoji (placeholder) atau aset gambar.
+/// Daftar ilustrasi yang tersedia di `assets/gambar/emoji/`, diisi sekali
+/// saat aplikasi dibuka. Emoji yang punya ilustrasi digambar dengan file itu;
+/// selebihnya tetap emoji biasa.
+abstract final class Ilustrasi {
+  static const folder = 'assets/gambar/emoji/';
+  static Set<String> _tersedia = const {};
+
+  static Future<void> muat(AssetBundle bundle) async {
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(bundle);
+      _tersedia = {
+        for (final a in manifest.listAssets())
+          if (a.startsWith(folder) && a.endsWith('.png')) a,
+      };
+    } catch (_) {
+      _tersedia = const {};
+    }
+  }
+
+  /// Path ilustrasi untuk satu emoji, atau `null` bila belum ada.
+  /// Nama file adalah kode Unicode-nya, misalnya 🍎 → `1f34e.png`.
+  static String? untuk(String emoji) {
+    final kode = emoji.runes
+        .where((r) => r != 0xFE0F && r != 0x200D)
+        .map((r) => r.toRadixString(16))
+        .join('-');
+    final path = '$folder$kode.png';
+    return _tersedia.contains(path) ? path : null;
+  }
+}
+
+/// Menampilkan gambar materi: path aset, atau satu/beberapa emoji. Setiap
+/// emoji diganti ilustrasinya bila tersedia (lihat [Ilustrasi]).
 class Gambar extends StatelessWidget {
   const Gambar(this.sumber, {super.key, this.ukuran = 64});
 
   final String sumber;
   final double ukuran;
 
+  Widget _satu(String s, double u) {
+    final path = s.startsWith('assets/') ? s : Ilustrasi.untuk(s);
+    if (path != null) {
+      return Image.asset(
+        path,
+        width: u,
+        height: u,
+        filterQuality: FilterQuality.medium,
+        errorBuilder: (_, _, _) => _emoji(s, u),
+      );
+    }
+    return _emoji(s, u);
+  }
+
+  static Widget _emoji(String s, double u) => Text(
+    s,
+    textAlign: TextAlign.center,
+    style: TextStyle(fontSize: u * 0.8, height: 1.15, fontFamily: null),
+  );
+
   @override
   Widget build(BuildContext context) {
-    if (sumber.startsWith('assets/')) {
-      return Image.asset(sumber, width: ukuran, height: ukuran);
-    }
-    return Text(
-      sumber,
-      textAlign: TextAlign.center,
-      style: TextStyle(fontSize: ukuran * 0.8, height: 1.15),
+    if (sumber.startsWith('assets/')) return _satu(sumber, ukuran);
+    final bagian = sumber.characters.toList();
+    if (bagian.length <= 1) return _satu(sumber, ukuran);
+    // Adegan dari beberapa emoji (misalnya halaman Cerita): tampil berjajar,
+    // masing-masing sedikit lebih kecil dan bergantian naik-turun.
+    final u = ukuran * 0.8;
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (i, b) in bagian.indexed)
+            Melayang(
+              tinggi: 3,
+              miring: 0.05,
+              tunda: Duration(milliseconds: 500 * i),
+              child: _satu(b, u),
+            ),
+        ],
+      ),
     );
   }
+}
+
+/// Kiko si beo, Maskot yang selalu bergerak pelan seperti bernapas.
+class Kiko extends StatelessWidget {
+  const Kiko({super.key, this.ukuran = 120, this.pemicu});
+  final double ukuran;
+
+  /// Kiko melompat kecil setiap kali nilai ini berubah.
+  final Object? pemicu;
+
+  @override
+  Widget build(BuildContext context) => Goyang(
+    pemicu: pemicu,
+    child: Melayang(
+      tinggi: ukuran * 0.05,
+      miring: 0.06,
+      child: Gambar('🦜', ukuran: ukuran),
+    ),
+  );
 }
 
 /// Tombol bulat besar berisi ikon, mudah disentuh anak.
@@ -93,19 +208,38 @@ class TombolBulat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final aktif = onTap != null;
+    final dasar = aktif ? warna : Warna.abu;
+    final hsl = HSLColor.fromColor(dasar);
+    final terang = hsl.withLightness((hsl.lightness + 0.12).clamp(0, 1));
+    final gelap = hsl.withLightness((hsl.lightness - 0.15).clamp(0, 1));
     return Semantics(
       button: true,
       label: label,
-      child: Material(
-        color: onTap == null ? Warna.abu : warna,
-        shape: const CircleBorder(),
-        elevation: 3,
-        child: InkWell(
-          customBorder: const CircleBorder(),
+      child: Membal(
+        aktif: aktif,
+        child: GestureDetector(
           onTap: onTap,
-          child: SizedBox(
+          child: Container(
             width: ukuran,
             height: ukuran,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [terang.toColor(), dasar],
+              ),
+              boxShadow: [
+                // "Alas" tombol agar terlihat timbul seperti mainan.
+                BoxShadow(color: gelap.toColor(), offset: const Offset(0, 4)),
+                const BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 6,
+                  offset: Offset(0, 5),
+                ),
+              ],
+            ),
             child: Icon(ikon, color: Colors.white, size: ukuran * 0.55),
           ),
         ),
@@ -137,16 +271,18 @@ class Kartu extends StatelessWidget {
           ? BorderSide.none
           : BorderSide(color: warnaTepi!, width: 4),
     );
-    return Material(
+    final kartu = Material(
       color: Colors.white,
       shape: bentuk,
-      elevation: 2,
+      elevation: 3,
+      shadowColor: Colors.black38,
       child: InkWell(
         customBorder: bentuk,
         onTap: onTap,
         child: Padding(padding: padding, child: child),
       ),
     );
+    return onTap == null ? kartu : Membal(child: kartu);
   }
 }
 

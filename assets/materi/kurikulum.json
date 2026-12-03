@@ -119,7 +119,7 @@
           "id": "t2-keluarga",
           "judul": "Keluarga",
           "jenis": "kata",
-          "ikon": "👨‍👩‍👧",
+          "ikon": "🏠",
           "kata": [
             {"id": "mother", "inggris": "mother", "arti": "ibu", "gambar": "👩"},
             {"id": "father", "inggris": "father", "arti": "ayah", "gambar": "👨"},

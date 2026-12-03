@@ -99,7 +99,7 @@ class _LatihanBicaraState extends State<LatihanBicara> {
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Gambar('🦜', ukuran: 88),
+                  const Kiko(ukuran: 88),
                   Text('Tirukan Kiko!', style: t.headlineSmall),
                   const SizedBox(height: 12),
                   Kartu(

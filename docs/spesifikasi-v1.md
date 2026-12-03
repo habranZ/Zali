@@ -168,8 +168,9 @@ SpeakUp Kids adalah aplikasi Android offline untuk anak Indonesia belajar bahasa
 - **Suara**:
   - Ucapan Inggris memutar file audio bila ada; bila tidak, memakai TTS perangkat en-US dengan laju lambat.
   - Instruksi Indonesia memakai TTS id-ID.
-  - Efek benar, salah, dan horee berupa file WAV.
-  - Musik latar diputar berulang dengan volume rendah.
+  - Efek benar (denting naik), salah ("boing" lembut), dan horee (arpeggio dan kilau) berupa file WAV.
+  - Musik latar berupa loop 19 detik (ukulele, marimba, dan bas) yang diputar berulang dengan volume rendah.
+  - Efek dan musik dibuat sintetis oleh `tool/buat_audio.py`, tanpa sampel berlisensi.
   - Musik tidak boleh ditunggu saat aplikasi dibuka, dan kegagalan memutar musik atau efek tidak boleh menghentikan aplikasi.
 - **Perekam**: meminta dan memeriksa izin mikrofon, merekam ke file sementara, lalu menghapusnya.
 
@@ -192,7 +193,11 @@ SpeakUp Kids adalah aplikasi Android offline untuk anak Indonesia belajar bahasa
 ### Tampilan
 
 - Sasaran tampilan adalah HP mendatar berukuran kecil (sekitar 760×360 logical pixel). Konten yang bisa meluap dibungkus agar mengecil (*scale down*), tidak terpotong.
-- Sementara ini gambar berupa emoji. Rencananya diganti gambar AI bergaya konsisten.
+- **Ilustrasi**: emoji di materi dan kode digambar dengan ilustrasi 3D bergaya seragam dari Fluent Emoji (Microsoft, lisensi MIT) di `assets/gambar/emoji/`, bernama kode Unicode-nya (🍎 → `1f34e.png`). Emoji tanpa file ilustrasi tetap tampil sebagai emoji. Field `gambar` berisi beberapa emoji (adegan Cerita) tampil berjajar. Gambar 🦜 diwarnai hijau sebagai Kiko.
+- **Huruf**: Baloo 2 (SIL Open Font License), dipangkas ke huruf Latin.
+- **Latar**: gradasi langit dengan awan yang hanyut pelan, digambar sekali di balik semua layar.
+- **Gerak**: Kiko dan gambar Kata melayang pelan; gambar bergoyang saat diucapkan; tombol dan kartu membal saat ditekan; kartu dan pilihan muncul memantul; pilihan salah bergeser ke kiri-kanan; Level berikutnya di peta berdenyut; layar Hasil memunculkan Bintang satu per satu dengan konfeti. Animasi yang berulang terus dimatikan bila HP meminta animasi dikurangi.
+- Rencananya ilustrasi Fluent diganti gambar AI khusus SpeakUp Kids secara bertahap, cukup dengan menimpa file di `assets/gambar/emoji/` atau mengisi path aset di file materi.
 
 ### Rilis
 
@@ -221,6 +226,7 @@ SpeakUp Kids adalah aplikasi Android offline untuk anak Indonesia belajar bahasa
   - kalimat Tahap 3 memuat Kata-nya;
   - setiap Tahap punya cukup Level;
   - setiap Level Kata bisa menghasilkan Latihan.
+- Test aplikasi berjalan dengan animasi dikurangi (`disableAnimations`) supaya animasi yang berulang tidak menahan `pumpAndSettle`.
 - **Contoh yang sudah ada**: test alur aplikasi, test Progres, test Gerbang, test Latihan, dan test Kurikulum.
 - **Di luar test otomatis**:
   - Google Play Billing sungguhan (perlu jalur *testing* di Play Console);
@@ -248,7 +254,7 @@ SpeakUp Kids adalah aplikasi Android offline untuk anak Indonesia belajar bahasa
   - APK rilis yang ditandatangani kunci debug.
 - **Belum selesai**:
   - 27 Level tambahan untuk mencapai 15 Level per Tahap;
-  - gambar AI untuk Kata, Cerita, Kiko, dan Tokoh;
+  - gambar AI khusus untuk Kata, Cerita, Kiko, dan Tokoh (sementara memakai ilustrasi Fluent Emoji);
   - audio TTS hasil-jadi untuk Kata dan instruksi berbahasa Indonesia (HP tanpa suara bahasa Indonesia tidak akan mengucapkan instruksi);
   - ikon aplikasi dan splash screen;
   - uji coba di HP Android sungguhan;

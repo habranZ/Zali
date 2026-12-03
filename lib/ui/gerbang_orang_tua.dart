@@ -57,7 +57,6 @@ class _LayarGerbangOrangTuaState extends State<LayarGerbangOrangTua> {
     final t = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Warna.latar,
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
           tooltip: 'Tutup',

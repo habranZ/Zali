@@ -86,7 +86,13 @@ Semua materi ada di `assets/materi/kurikulum.json`. Setiap Level memiliki `jenis
 ## Yang belum dikerjakan
 
 - Materi baru 18 dari 45 Level (6 per Tahap; target 15 per Tahap).
-- Gambar AI dengan gaya konsisten untuk Kata, Cerita, Kiko dan Tokoh (sekarang masih emoji).
+- Gambar AI khusus untuk Kata, Cerita, Kiko dan Tokoh (sekarang memakai ilustrasi Fluent Emoji 3D).
 - Audio TTS hasil-jadi untuk Kata dan instruksi berbahasa Indonesia (sekarang masih TTS perangkat; HP tanpa suara bahasa Indonesia tidak akan mengucapkan instruksi).
 - Ikon aplikasi dan splash screen.
 - Uji coba di HP Android sungguhan, terutama Pembelian (perlu aplikasi di jalur *testing* Play Console) dan Latihan Bicara.
+
+## Aset pihak ketiga
+
+- Ilustrasi `assets/gambar/emoji/`: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) © Microsoft, lisensi MIT (lihat `assets/gambar/emoji/LICENSE.txt`). Gambar 🦜 diwarnai ulang menjadi hijau untuk Kiko.
+- Huruf `assets/font/`: [Baloo 2](https://fonts.google.com/specimen/Baloo+2), SIL Open Font License 1.1 (lihat `assets/font/OFL.txt`).
+- Efek suara dan musik latar dibuat sendiri oleh `tool/buat_audio.py` (butuh numpy).

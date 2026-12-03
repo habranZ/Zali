@@ -12,10 +12,7 @@ class LayarRuangOrangTua extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Warna.latar,
-        title: const Text('Ruang Orang Tua'),
-      ),
+      appBar: AppBar(title: const Text('Ruang Orang Tua')),
       body: const SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(24, 0, 24, 24),

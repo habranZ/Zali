@@ -7,6 +7,7 @@ import 'gerbang_orang_tua.dart';
 import 'koleksi_stiker.dart';
 import 'level/main_level.dart';
 import 'ruang_orang_tua.dart';
+import 'gerak.dart';
 import 'tema.dart';
 
 /// Layar utama: Jalur Belajar berisi semua Level, dikelompokkan per Tahap.
@@ -81,7 +82,7 @@ class _LayarPetaJalurState extends State<LayarPetaJalur> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: Row(
                 children: [
-                  const Gambar('🦜', ukuran: 48),
+                  const Kiko(ukuran: 48),
                   const SizedBox(width: 8),
                   Text('SpeakUp Kids', style: t.headlineSmall),
                   const Spacer(),
@@ -254,34 +255,41 @@ class _SimpulLevel extends StatelessWidget {
               Semantics(
                 button: true,
                 label: level.judul,
-                child: GestureDetector(
-                  key: Key('level-${level.id}'),
-                  onTap: onTap,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 300),
-                    width: berikutnya ? 96 : 84,
-                    height: berikutnya ? 96 : 84,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: terbuka ? Colors.white : const Color(0xFFEDEDED),
-                      border: Border.all(
-                        color: terbuka ? warna : Warna.abu,
-                        width: berikutnya ? 7 : 4,
+                child: Membal(
+                  child: GestureDetector(
+                    key: Key('level-${level.id}'),
+                    onTap: onTap,
+                    child: Berdenyut(
+                      aktif: berikutnya,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        width: berikutnya ? 96 : 84,
+                        height: berikutnya ? 96 : 84,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: terbuka
+                              ? Colors.white
+                              : const Color(0xFFEDEDED),
+                          border: Border.all(
+                            color: terbuka ? warna : Warna.abu,
+                            width: berikutnya ? 7 : 4,
+                          ),
+                          boxShadow: berikutnya
+                              ? [
+                                  BoxShadow(
+                                    color: warna.withValues(alpha: 0.5),
+                                    blurRadius: 16,
+                                    spreadRadius: 2,
+                                  ),
+                                ]
+                              : null,
+                        ),
+                        alignment: Alignment.center,
+                        child: Opacity(
+                          opacity: terbuka ? 1 : 0.45,
+                          child: Gambar(level.ikon, ukuran: 46),
+                        ),
                       ),
-                      boxShadow: berikutnya
-                          ? [
-                              BoxShadow(
-                                color: warna.withValues(alpha: 0.5),
-                                blurRadius: 16,
-                                spreadRadius: 2,
-                              ),
-                            ]
-                          : null,
-                    ),
-                    alignment: Alignment.center,
-                    child: Opacity(
-                      opacity: terbuka ? 1 : 0.45,
-                      child: Gambar(level.ikon, ukuran: 46),
                     ),
                   ),
                 ),
@@ -331,7 +339,7 @@ class _DialogPremium extends StatelessWidget {
       content: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Gambar('🦜', ukuran: 80),
+          const Kiko(ukuran: 80),
           const SizedBox(width: 16),
           Flexible(
             child: Text(

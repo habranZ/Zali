@@ -12,6 +12,7 @@ import 'domain/materi.dart';
 import 'keadaan.dart';
 import 'ui/peta_jalur.dart';
 import 'ui/sambutan.dart';
+import 'ui/gerak.dart';
 import 'ui/tema.dart';
 
 Future<Kurikulum> muatKurikulum(AssetBundle bundle) async {
@@ -27,6 +28,7 @@ Future<void> main() async {
   ]);
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
+  await Ilustrasi.muat(rootBundle);
   final keadaan = Keadaan(
     kurikulum: await muatKurikulum(rootBundle),
     penyimpanan: await Penyimpanan.buka(),
@@ -50,6 +52,7 @@ class SpeakUpKids extends StatelessWidget {
         title: 'SpeakUp Kids',
         debugShowCheckedModeBanner: false,
         theme: temaAplikasi(),
+        builder: (_, child) => LatarCeria(child: child!),
         home: const _Beranda(),
       ),
     );

@@ -11,6 +11,8 @@ import 'package:speakup_kids/domain/materi.dart';
 import 'package:speakup_kids/domain/progres.dart';
 import 'package:speakup_kids/keadaan.dart';
 import 'package:speakup_kids/main.dart';
+import 'package:speakup_kids/ui/tema.dart';
+import 'package:flutter/services.dart';
 
 import 'dart:convert';
 
@@ -38,6 +40,12 @@ Future<void> _jalankan(WidgetTester tester, Keadaan keadaan) async {
   tester.view.physicalSize = _ukuranHp;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  // Animasi yang berulang terus dimatikan, seperti pada HP yang meminta
+  // animasi dikurangi, supaya pumpAndSettle bisa selesai.
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  await tester.runAsync(() => Ilustrasi.muat(rootBundle));
   await tester.pumpWidget(SpeakUpKids(keadaan: keadaan));
   await tester.pumpAndSettle();
 }
